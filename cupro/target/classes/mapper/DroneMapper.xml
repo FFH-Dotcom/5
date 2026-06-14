@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.dronemanagement.repository.DroneRepository">
+
+    <resultMap id="DroneResultMap" type="com.example.dronemanagement.entity.Drone">
+        <id column="id" property="id"/>
+        <result column="model" property="model"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="max_altitude" property="maxAltitude"/>
+        <result column="max_speed" property="maxSpeed"/>
+        <result column="battery_capacity" property="batteryCapacity"/>
+        <result column="weight" property="weight"/>
+        <result column="camera_resolution" property="cameraResolution"/>
+        <result column="range" property="range"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="DroneResultMap">
+        SELECT * FROM drone ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" resultMap="DroneResultMap">
+        SELECT * FROM drone WHERE id = #{id}
+    </select>
+
+    <select id="findByModel" resultMap="DroneResultMap">
+        SELECT * FROM drone WHERE model LIKE '%' || #{model} || '%' ORDER BY created_at DESC
+    </select>
+
+    <insert id="insert" parameterType="com.example.dronemanagement.entity.Drone">
+        INSERT INTO drone (model, manufacturer, max_altitude, max_speed, 
+                          battery_capacity, weight, camera_resolution, range, status)
+        VALUES (#{model}, #{manufacturer}, #{maxAltitude}, #{maxSpeed},
+                #{batteryCapacity}, #{weight}, #{cameraResolution}, #{range}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.example.dronemanagement.entity.Drone">
+        UPDATE drone 
+        SET model = #{model},
+            manufacturer = #{manufacturer},
+            max_altitude = #{maxAltitude},
+            max_speed = #{maxSpeed},
+            battery_capacity = #{batteryCapacity},
+            weight = #{weight},
+            camera_resolution = #{cameraResolution},
+            range = #{range},
+            status = #{status},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM drone WHERE id = #{id}
+    </delete>
+</mapper>
